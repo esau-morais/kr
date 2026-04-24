@@ -4,7 +4,8 @@
       "Bash(pnpm --version)",
       "Bash(git --version)",
       "Bash(npm --version)",
-      "Bash(corepack --version)"
+      "Bash(corepack --version)",
+      "PowerShell($p = \"C:\\\\Users\\\\esau_\\\\OneDrive\\\\Documentos\\\\kr\\\\node_modules\\\\clsx\"; if \\(Test-Path $p\\) { \\(Get-Item $p -Force\\).Attributes; \\(Get-ChildItem $p -Force -ErrorAction SilentlyContinue\\).Count } else { \"missing\" })"
     ]
   }
 }

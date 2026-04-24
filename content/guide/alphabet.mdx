@@ -1,0 +1,32 @@
+import { JamoGrid } from "@/components/JamoGrid";
+import { CONSONANTS, VOWELS } from "@/data/letters";
+
+Hangul has forty letters: nineteen consonants and twenty-one vowels. Unlike Latin letters, they aren't written in a line; they stack into little squares, one square per syllable. So before you read a Korean word, you read a block.
+
+The good news: the letters were designed. King Sejong's scholars, in the 15th century, drew consonants that echo the shape of the mouth when you make the sound, and vowels from three symbols meant to evoke heaven, earth, and a person standing between them. You're not memorizing arbitrary squiggles. You're reading little anatomy diagrams.
+
+## Consonants
+
+Start here. These are the nineteen jamo you'll see at the beginning of most syllables.
+
+<JamoGrid items={CONSONANTS} caption="Hover a letter to see its name; tap to hear it (works best with a Korean system voice)." />
+
+<Annotation label="why some sound the same">
+  ㄱ sounds like **g** at the start of a word and more like **k** elsewhere. ㄷ/ㅂ/ㅈ behave the same way: voiceless at edges, voiced between vowels. You'll stop noticing.
+</Annotation>
+
+## Vowels
+
+Vowels are the shapes built around a vertical or horizontal line. The little strokes tell you where the vowel sits in your mouth: front or back, high or low.
+
+<JamoGrid items={VOWELS} caption="The first ten are the 'pure' vowels. The rest are combinations. ㅘ is just ㅗ + ㅏ written side by side." />
+
+<Annotation label="ㅡ is not a silent line">
+  ㅡ is a real vowel: the tight, tense "uh" you make when you almost smile with your lips closed. English has nothing quite like it. You'll hear it everywhere.
+</Annotation>
+
+---
+
+Ready to test yourself? The playground introduces letters two at a time, in the same order as this page.
+
+**[Try round 1 →](/play/round-1)**

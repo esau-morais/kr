@@ -1,65 +1,99 @@
-import Image from "next/image";
+import Link from "next/link";
+import { AsciiHan } from "@/components/AsciiHan";
+import { ProverbAudio } from "@/components/ProverbAudio";
+import { CONSONANTS, VOWELS } from "@/data/letters";
+
+const stats: [string, string][] = [
+  [`${CONSONANTS.length + VOWELS.length}`, "letters in Hangul"],
+  ["3", "positions in a block"],
+  ["~1", "hour to read"],
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="mx-auto flex max-w-5xl flex-col gap-16 px-10 pb-32 pt-20">
+      <section className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_auto] md:items-start">
+        <div className="space-y-10">
+          <p className="eyebrow">Hong Kong rules · 한국어</p>
+
+          <h1 className="display text-6xl md:text-7xl">
+            Learn <em>korean</em>
+            <br />A visual <em>guide</em>
+            <br />
+            <span className="ko-serif text-accent">한국어</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+          <dl className="flex gap-10">
+            {stats.map(([n, label]) => (
+              <div key={label}>
+                <dt className="display text-4xl tabular-nums">{n}</dt>
+                <dd className="mt-1 text-xs text-ink-muted">{label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="hidden md:block">
+          <AsciiHan />
         </div>
-      </main>
+      </section>
+
+      <section className="mx-auto flex max-w-2xl flex-col items-center gap-5 py-6 text-center">
+        <p className="eyebrow">속담 · A Korean proverb</p>
+        <p className="ko-serif text-4xl leading-tight text-ink md:text-5xl">
+          시작이 반이다.
+        </p>
+        <p className="display text-lg italic text-ink-muted">
+          Starting is half.
+        </p>
+        <ProverbAudio text="시작이 반이다" />
+      </section>
+
+      <section className="grid gap-8 md:grid-cols-3">
+        <HomeCard
+          eyebrow="Section 01 · The deck"
+          title="Start reading"
+          href="/guide/alphabet"
+          body="Forty letters, nineteen consonants and twenty-one vowels. Slow, readerly, with audio."
+        />
+        <HomeCard
+          eyebrow="Play"
+          title="Round 1"
+          href="/play/round-1"
+          body="Two letters at a time. Tap to hear, tap to continue. No streaks, no score."
+        />
+        <HomeCard
+          eyebrow="Listen"
+          title="From the dramas"
+          href="/listen/kdrama"
+          body="Phrases you already half-remember, anchored to the scenes they came from."
+        />
+      </section>
     </div>
+  );
+}
+
+function HomeCard({
+  eyebrow,
+  title,
+  body,
+  href,
+}: {
+  eyebrow: string;
+  title: string;
+  body: string;
+  href: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group block space-y-3 border-t border-rule pt-5 transition-colors"
+    >
+      <p className="eyebrow">{eyebrow}</p>
+      <h3 className="display text-2xl text-ink transition-colors">
+        {title} <span className="text-accent">→</span>
+      </h3>
+      <p className="text-sm leading-relaxed text-ink-muted">{body}</p>
+    </Link>
   );
 }
