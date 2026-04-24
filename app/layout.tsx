@@ -33,10 +33,69 @@ const notoSansKR = Noto_Sans_KR({
   display: "swap",
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const TITLE = "Korean, a visual guide · 한국어";
+const DESCRIPTION =
+  "Learn to read Korean: Hangul, syllable blocks, batchim, and the phrases you hear in every k-drama. A slow, readerly guide with a small playground.";
+
 export const metadata: Metadata = {
-  title: "Korean, a visual guide · 한국어",
-  description:
-    "Learn to read Korean: Hangul, syllable blocks, batchim, and the phrases you hear in every k-drama. A slow, readerly guide with a small playground.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s · Korean, a visual guide",
+  },
+  description: DESCRIPTION,
+  applicationName: "Korean, a visual guide",
+  keywords: [
+    "Korean",
+    "Hangul",
+    "한글",
+    "한국어",
+    "learn Korean",
+    "Korean alphabet",
+    "syllable blocks",
+    "batchim",
+    "K-drama phrases",
+    "Korean phrasebook",
+    "Korean for beginners",
+  ],
+  authors: [{ name: "Esaú Morais", url: "https://github.com/esau-morais" }],
+  creator: "Esaú Morais",
+  publisher: "Esaú Morais",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: "Korean, a visual guide",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    creator: "@esau_morais",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  category: "education",
+};
+
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5efe4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1510" },
+  ],
 };
 
 export default function RootLayout({

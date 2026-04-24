@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Sidebar } from "./Sidebar";
+import { ThemedFavicon } from "./ThemedFavicon";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -11,6 +12,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
+      <ThemedFavicon />
       <motion.div
         initial={false}
         animate={{
